@@ -73,8 +73,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               onClick={() => updateSettings({ style: opt.val })}
               className={`flex-1 py-2 px-2.5 border-0 rounded-[9px] text-[0.88rem] whitespace-nowrap cursor-pointer transition-colors ${
                 settings.style === opt.val
-                  ? 'bg-[rgba(255,255,255,0.16)] text-[#e6f2f2]'
-                  : 'bg-transparent text-[#84a0a0] hover:text-[#e6f2f2]'
+                  ? 'bg-[rgba(255,255,255,0.16)] text-[#f4eeee]'
+                  : 'bg-transparent text-[#aa999e] hover:text-[#f4eeee]'
               }`}
             >
               {opt.label}
@@ -100,8 +100,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               onClick={() => updateSettings({ tabStyle: opt.val })}
               className={`flex-1 py-2 px-2 border-0 rounded-[9px] text-[0.84rem] whitespace-nowrap cursor-pointer transition-colors ${
                 settings.tabStyle === opt.val
-                  ? 'bg-[rgba(255,255,255,0.16)] text-[#e6f2f2]'
-                  : 'bg-transparent text-[#84a0a0] hover:text-[#e6f2f2]'
+                  ? 'bg-[rgba(255,255,255,0.16)] text-[#f4eeee]'
+                  : 'bg-transparent text-[#aa999e] hover:text-[#f4eeee]'
               }`}
             >
               {opt.label}
@@ -123,8 +123,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 onClick={() => updateSettings({ shape: d.id })}
                 className={`py-1.5 px-3 rounded-full border text-[0.83rem] whitespace-nowrap cursor-pointer transition-colors ${
                   active
-                    ? 'bg-[rgba(255,255,255,0.16)] text-[#e6f2f2] border-[rgba(255,255,255,0.3)]'
-                    : 'bg-transparent text-[#84a0a0] border-[rgba(255,255,255,0.14)] hover:text-[#e6f2f2]'
+                    ? 'bg-[rgba(255,255,255,0.16)] text-[#f4eeee] border-[rgba(255,255,255,0.3)]'
+                    : 'bg-transparent text-[#aa999e] border-[rgba(255,255,255,0.14)] hover:text-[#f4eeee]'
                 }`}
               >
                 {d.name}
@@ -156,7 +156,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               />
             );
           })}
-          <label className="inline-flex items-center gap-2 text-[0.82rem] text-[#84a0a0] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-[0.82rem] text-[#aa999e] cursor-pointer">
             <span>Kendi rengin</span>
             <input
               type="color"
@@ -172,7 +172,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <span className="micro-label">Dalga yüksekliği</span>
-          <span className="text-[0.8rem] text-[#84a0a0] tabular-nums">
+          <span className="text-[0.8rem] text-[#aa999e] tabular-nums">
             {settings.amp.toFixed(1).replace('.', ',')}
           </span>
         </div>
@@ -193,7 +193,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <span className="micro-label">Hız</span>
-          <span className="text-[0.8rem] text-[#84a0a0] tabular-nums">
+          <span className="text-[0.8rem] text-[#aa999e] tabular-nums">
             {settings.speed.toFixed(1).replace('.', ',')}x
           </span>
         </div>
