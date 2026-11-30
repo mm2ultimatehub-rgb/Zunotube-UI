@@ -45,7 +45,7 @@ export const AddToPlaylistModal: React.FC<AddToPlaylistModalProps> = ({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <span className="micro-label">Listeye ekle</span>
-            <h2 className="font-display font-semibold text-[1.05rem] text-[#e6f2f2] truncate mt-0.5">
+            <h2 className="font-display font-semibold text-[1.05rem] text-[#f4eeee] truncate mt-0.5">
               {videoTitle}
             </h2>
           </div>
@@ -53,7 +53,7 @@ export const AddToPlaylistModal: React.FC<AddToPlaylistModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -75,14 +75,14 @@ export const AddToPlaylistModal: React.FC<AddToPlaylistModalProps> = ({
           })}
         </div>
 
-        <form onSubmit={handleCreate} className="flex items-center gap-2 pt-2 border-t border-[#1b2c2e]">
+        <form onSubmit={handleCreate} className="flex items-center gap-2 pt-2 border-t border-[#382126]">
           <input
             type="text"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Yeni liste adı..."
             aria-label="Yeni oynatma listesi adı"
-            className="flex-1 h-[42px] px-3 rounded-[10px] bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] placeholder-[#84a0a0] text-[0.88rem]"
+            className="flex-1 h-[42px] px-3 rounded-[10px] bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] placeholder-[#aa999e] text-[0.88rem]"
           />
           <button
             type="submit"
@@ -142,7 +142,7 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <span className="micro-label">Abonelikler</span>
-            <h2 className="font-display font-semibold text-[1.1rem] text-[#e6f2f2]">
+            <h2 className="font-display font-semibold text-[1.1rem] text-[#f4eeee]">
               Yeni Kanal Grubu
             </h2>
           </div>
@@ -150,7 +150,7 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -162,7 +162,7 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
           onChange={(e) => setName(e.target.value)}
           placeholder="Grup adı (ör. Tasarım)"
           aria-label="Grup adı"
-          className="h-[44px] px-3.5 rounded-[12px] bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] placeholder-[#84a0a0] text-[0.9rem]"
+          className="h-[44px] px-3.5 rounded-[12px] bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] placeholder-[#aa999e] text-[0.9rem]"
         />
 
         <div className="max-h-[220px] overflow-y-auto flex flex-col">
@@ -178,11 +178,11 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#1b2c2e]">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#382126]">
           <button
             type="button"
             onClick={onClose}
-            className="h-[40px] px-4 rounded-full bg-transparent border border-[#1b2c2e] text-[#84a0a0] hover:text-[#e6f2f2] text-[0.85rem] cursor-pointer"
+            className="h-[40px] px-4 rounded-full bg-transparent border border-[#382126] text-[#aa999e] hover:text-[#f4eeee] text-[0.85rem] cursor-pointer"
           >
             İptal
           </button>
@@ -238,7 +238,7 @@ export const QualityModal: React.FC<QualityModalProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <span className="micro-label">Oynatıcı</span>
-            <h2 className="font-display font-semibold text-[1.08rem] text-[#e6f2f2]">
+            <h2 className="font-display font-semibold text-[1.08rem] text-[#f4eeee]">
               Kalite ve Hız
             </h2>
           </div>
@@ -246,7 +246,7 @@ export const QualityModal: React.FC<QualityModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -265,7 +265,7 @@ export const QualityModal: React.FC<QualityModalProps> = ({
           ))}
         </div>
 
-        <div className="flex flex-col gap-2 pt-2 border-t border-[#1b2c2e]">
+        <div className="flex flex-col gap-2 pt-2 border-t border-[#382126]">
           <span className="micro-label">Oynatma hızı</span>
           <div className="flex flex-wrap gap-2">
             {SPEED_OPTIONS.map((sp) => {
@@ -279,7 +279,7 @@ export const QualityModal: React.FC<QualityModalProps> = ({
                   className={`h-[34px] px-3 rounded-full border text-[0.83rem] tabular-nums cursor-pointer ${
                     active
                       ? 'bg-[var(--accent)] text-[var(--accent-dark)] border-transparent font-semibold'
-                      : 'bg-[rgb(20,34,37)] text-[#e6f2f2] border-[#1b2c2e]'
+                      : 'bg-[rgb(37,20,24)] text-[#f4eeee] border-[#382126]'
                   }`}
                 >
                   {sp === 1 ? '1x' : `${sp.toFixed(2).replace('.', ',')}x`}
