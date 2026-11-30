@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akışkan ve Cam Efektli YouTube Alt Menüsü</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --spot-x: 50%;
+            --spot-y: 50%;
+            --active-index: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #07070b;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Arka Plan Yumuşak Ortam Işık Küreleri (Cam Bulanıklığını Gösterir) */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: floatBlob 16s ease-in-out infinite alternate;
+        }
+
+        .blob-red {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 0, 51, 0.65), transparent 70%);
+            top: 36%;
+            left: 26%;
+        }
+
+        .blob-purple {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.55), transparent 70%);
+            top: 40%;
+            right: 24%;
+            animation-delay: -5s;
+            animation-duration: 20s;
+        }
+
+        .blob-cyan {
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.5), transparent 70%);
+            top: 32%;
+            left: 48%;
+            animation-delay: -10s;
+            animation-duration: 18s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(-20px, -15px) scale(0.95); }
+            100% { transform: translate(24px, 20px) scale(1.08); }
+        }
+
+        /* Menü Wrapper */
+        .nav-stage {
+            position: relative;
+            width: calc(100% - 32px);
+            max-width: 440px;
+            z-index: 10;
+        }
+
+        /* Açılır Oluştur (+) Menüsü */
+        .quick-create-menu {
+            position: absolute;
+            bottom: 92px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .quick-create-menu.is-open {
+            pointer-events: auto;
+        }
+
+        .create-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 102px;
+            padding: 13px 12px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.38);
+            background: linear-gradient(160deg, rgba(34, 34, 44, 0.82), rgba(16, 16, 22, 0.92));
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.8);
+            color: #ffffff;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(18px) scale(0.9);
+            transition:
+                opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .quick-create-menu.is-open .create-option:nth-child(1) {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition-delay: 0.02s;
+        }
+
+        .quick-create-menu.is-open .create-option:nth-child(2) {
+            opacity: 1;
+            transform: translateY(-6px) scale(1);
+            transition-delay: 0.07s;
+        }
+
+        .quick-create-menu.is-open .create-option:nth-child(3) {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition-delay: 0.12s;
+        }
+
+        .create-option:hover {
+            border-color: rgba(255, 255, 255, 0.42);
+            background: linear-gradient(160deg, rgba(46, 46, 58, 0.88), rgba(24, 24, 32, 0.95));
+        }
+
+        .create-option:active {
+            transform: scale(0.94) !important;
+        }
+
+        .option-icon-wrap {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .option-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        /* Ana Cam Alt Gezinme Çubuğu */
+        .glass-navbar {
+            position: relative;
+            width: 100%;
+            height: 72px;
+            border-radius: 36px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            background: linear-gradient(180deg, rgba(28, 28, 38, 0.62) 0%, rgba(14, 14, 20, 0.78) 100%);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top-color: rgba(255, 255, 255, 0.34);
+            box-shadow:
+                0 24px 48px -12px rgba(0, 0, 0, 0.85),
+                inset 0 1px 1px rgba(255, 255, 255, 0.28);
+        }
+
+        /* İmleç / Dokunma Takipli Cam Parıltısı */
+        .glass-spotlight {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                140px circle at var(--spot-x) var(--spot-y),
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 0, 51, 0.07) 45%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-navbar:hover .glass-spotlight,
+        .glass-navbar.is-active-touch .glass-spotlight {
+            opacity: 1;
+        }
+
+        /* Yüzdelik Matematikle Kusursuz Kayan Aktif Cam Kapsülü */
+        .active-pill {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: calc(var(--active-index) * 20% + 6px);
+            width: calc(20% - 12px);
+            border-radius: 30px;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            box-shadow:
+                0 6px 18px rgba(255, 0, 51, 0.22),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Aktif Kapsül Üst Neon Vurgu Çizgisi */
+        .active-pill::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 26%;
+            right: 26%;
+            height: 2.5px;
+            border-radius: 999px;
+            background: #ff0033;
+            box-shadow: 0 0 10px #ff0033, 0 0 16px rgba(255, 0, 51, 0.8);
+        }
+
+        /* Sekme Butonları */
+        .nav-tab {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #9ca3af;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            border-radius: 30px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: color 0.28s ease, transform 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            color: #f3f4f6;
+        }
+
+        .nav-tab:active {
+            transform: scale(0.93);
+        }
+
+        .nav-tab.is-active {
+            color: #ffffff;
+        }
+
+        .nav-label {
+            font-size: 10.5px;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            transition: font-weight 0.2s ease, text-shadow 0.3s ease;
+        }
+
+        .nav-tab.is-active .nav-label {
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+        }
+
+        /* SVG İkon Ortak Ayarları */
+        .nav-icon {
+            width: 26px;
+            height: 26px;
+            overflow: visible;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+        }
+
+        .icon-fill-layer {
+            opacity: 0;
+            transition: opacity 0.32s ease;
+        }
+
+        .nav-tab.is-active .icon-fill-layer {
+            opacity: 1;
+        }
+
+        /* 1. Ana Sayfa: Yumuşak Dolgu + Çatı Zıplaması */
+        .home-roof {
+            transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-tab.is-active .icon-home {
+            filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.35));
+        }
+
+        .nav-tab.is-active .home-roof {
+            transform: translateY(-2px);
+        }
+
+        /* 2. Shorts: Kırmızı-Mercan Gradyan Dolgu + Hafif Nabız */
+        .nav-tab.is-active .icon-shorts {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 10px rgba(255, 30, 66, 0.65));
+            animation: gentleShortsPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes gentleShortsPulse {
+            0%, 100% { transform: scale(1.08); }
+            50% { transform: scale(1.14); }
+        }
+
+        /* 3. Orta Oluştur (+) Butonu */
+        .center-slot {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .create-trigger {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.42);
+            background: linear-gradient(135deg, #ff0033 0%, #ff3358 50%, #c80028 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow:
+                0 8px 22px rgba(255, 0, 51, 0.5),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+            transition:
+                transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .create-trigger:hover {
+            transform: scale(1.07);
+            box-shadow:
+                0 10px 26px rgba(255, 0, 51, 0.68),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+        }
+
+        .create-trigger:active {
+            transform: scale(0.93);
+        }
+
+        .create-trigger svg {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .create-trigger.is-open {
+            background: linear-gradient(135deg, rgba(48, 48, 60, 0.95), rgba(22, 22, 28, 0.98));
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+        }
+
+        .create-trigger.is-open svg {
+            transform: rotate(45deg);
+        }
+
+        /* 4. Abonelikler: Kart Yükselmesi + Bildirim Noktası Parlaması */
+        .subs-top-bars {
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .subs-card-body {
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .subs-dot {
+            transform-origin: 19px 6px;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.38s ease;
+        }
+
+        .nav-tab.is-active .subs-top-bars {
+            transform: translateY(-1.8px);
+        }
+
+        .nav-tab.is-active .subs-card-body {
+            transform: translateY(0.8px);
+        }
+
+        .nav-tab.is-active .subs-dot {
+            transform: scale(1.25);
+            filter: drop-shadow(0 0 6px #ff0033);
+        }
+
+        /* 5. Siz: Gradyan Halka Vurgusu + Yumuşak Ölçek */
+        .you-grad-ring {
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .nav-tab.is-active .icon-you {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 10px rgba(255, 42, 109, 0.55));
+        }
+
+        .nav-tab.is-active .you-grad-ring {
+            opacity: 1;
+        }
+
+        /* Tıklama Su Dalgası (Ripple) */
+        .tap-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.38) 0%, transparent 70%);
+            transform: scale(0);
+            animation: rippleExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes rippleExpand {
+            to {
+                transform: scale(2.6);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Plan Yumuşak Işık Küreleri -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="blob blob-red"></div>
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-cyan"></div>
+    </div>
+
+    <!-- Ortalanmış Alt Menü Sahnesi -->
+    <div class="nav-stage" id="nav-stage">
+
+        <!-- Paylaşılan SVG Gradyan Tanımları -->
+        <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+            <defs>
+                <linearGradient id="shorts-grad" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ff0033"/>
+                    <stop offset="55%" stop-color="#ff3b5c"/>
+                    <stop offset="100%" stop-color="#ff7a59"/>
+                </linearGradient>
+                <linearGradient id="subs-grad" x1="3" y1="9" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ff1e42"/>
+                    <stop offset="100%" stop-color="#c80028"/>
+                </linearGradient>
+                <linearGradient id="you-ring-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ff0033"/>
+                    <stop offset="50%" stop-color="#ff2a85"/>
+                    <stop offset="100%" stop-color="#ff8800"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <!-- Hızlı Oluştur (+) Cam Baloncuk Menüsü -->
+        <div class="quick-create-menu" id="quick-create-menu" role="menu" aria-label="Oluşturma Seçenekleri">
+            <button type="button" class="create-option" data-option="Shorts Oluştur">
+                <span class="option-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M16.6 5.2c1.2.7 1.6 2.2.9 3.4l-1.1 1.9 1.2.7c1.2.7 1.6 2.2.9 3.4l-3.9 6.7c-.7 1.2-2.2 1.6-3.4.9l-3.8-2.2c-1.2-.7-1.6-2.2-.9-3.4l1.1-1.9-1.2-.7c-1.2-.7-1.6-2.2-.9-3.4l3.9-6.7c.7-1.2 2.2-1.6 3.4-.9l3.8 2.2z" fill="url(#shorts-grad)"/>
+                        <path d="M10.4 9.5v5l4.3-2.5-4.3-2.5z" fill="#ffffff"/>
+                    </svg>
+                </span>
+                <span class="option-label">Shorts Oluştur</span>
+            </button>
+
+            <button type="button" class="create-option" data-option="Video Yükle">
+                <span class="option-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="5" width="18" height="14" rx="4" stroke="#c084fc" stroke-width="1.8" fill="rgba(192,132,252,0.18)"/>
+                        <path d="M12 15V9m0 0l-2.6 2.6M12 9l2.6 2.6" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="option-label">Video Yükle</span>
+            </button>
+
+            <button type="button" class="create-option" data-option="Canlı Yayın">
+                <span class="option-icon-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="2.5" fill="#ffffff"/>
+                        <path d="M8.5 15.5a5 5 0 010-7m7 0a5 5 0 010 7" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"/>
+                        <path d="M5.6 18.4a9 9 0 010-12.8m12.8 0a9 9 0 010 12.8" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.75" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="option-label">Canlı Yayın</span>
+            </button>
+        </div>
+
+        <!-- 5 Sütunlu Sabit CSS Grid Alt Gezinme Çubuğu -->
+        <nav class="glass-navbar" id="glass-navbar" aria-label="YouTube Alt Menüsü">
+            <div class="glass-spotlight" aria-hidden="true"></div>
+            <div class="active-pill" aria-hidden="true"></div>
+
+            <!-- Sütun 0: Ana Sayfa -->
+            <button type="button" class="nav-tab is-active" data-index="0" aria-label="Ana Sayfa">
+                <svg class="nav-icon icon-home" viewBox="0 0 24 24" fill="none">
+                    <!-- Aktif Dolgu Katmanı -->
+                    <path class="icon-fill-layer" d="M5 10.5L12 4.8l7 5.7v8a2.2 2.2 0 01-2.2 2.2h-2.6v-5.2a2.2 2.2 0 00-4.4 0v5.2H7.2A2.2 2.2 0 015 18.5v-8z" fill="#ffffff"/>
+                    <!-- Pasif İnce Ev Gövdesi -->
+                    <path d="M5.2 10.5v8a2.2 2.2 0 002.2 2.2h9.2a2.2 2.2 0 002.2-2.2v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.8 20.7v-5.2a2.2 2.2 0 014.4 0v5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <!-- Çatı -->
+                    <path class="home-roof" d="M3.2 11.2l7.55-6.2a2 2 0 012.5 0l7.55 6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="nav-label">Ana Sayfa</span>
+            </button>
+
+            <!-- Sütun 1: Shorts -->
+            <button type="button" class="nav-tab" data-index="1" aria-label="Shorts">
+                <svg class="nav-icon icon-shorts" viewBox="0 0 24 24" fill="none">
+                    <!-- Aktif Kırmızı-Mercan Gradyan Dolgu -->
+                    <path class="icon-fill-layer" d="M16.8 4.8c1.3.75 1.75 2.4 1 3.7l-1.15 2 1.25.72c1.3.75 1.75 2.4 1 3.7l-4.05 7c-.75 1.3-2.4 1.75-3.7 1l-3.95-2.28c-1.3-.75-1.75-2.4-1-3.7l1.15-2-1.25-.72c-1.3-.75-1.75-2.4-1-3.7l4.05-7c.75-1.3 2.4-1.75 3.7-1l3.95 2.28z" fill="url(#shorts-grad)"/>
+                    <!-- Pasif Şerit Çizgisi -->
+                    <path d="M16.8 4.8c1.3.75 1.75 2.4 1 3.7l-1.15 2 1.25.72c1.3.75 1.75 2.4 1 3.7l-4.05 7c-.75 1.3-2.4 1.75-3.7 1l-3.95-2.28c-1.3-.75-1.75-2.4-1-3.7l1.15-2-1.25-.72c-1.3-.75-1.75-2.4-1-3.7l4.05-7c.75-1.3 2.4-1.75 3.7-1l3.95 2.28z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                    <!-- Oynatma Üçgeni -->
+                    <path d="M10.4 9.2v5.6l4.7-2.8-4.7-2.8z" fill="currentColor"/>
+                </svg>
+                <span class="nav-label">Shorts</span>
+            </button>
+
+            <!-- Sütun 2: Oluştur (+) -->
+            <div class="center-slot">
+                <button type="button" class="create-trigger" id="create-trigger" aria-label="Oluştur" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 6v12M6 12h12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Sütun 3: Abonelikler -->
+            <button type="button" class="nav-tab" data-index="3" aria-label="Abonelikler">
+                <svg class="nav-icon icon-subs" viewBox="0 0 24 24" fill="none">
+                    <!-- Üst Katman Çizgileri -->
+                    <g class="subs-top-bars">
+                        <path d="M7.5 4.4h9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                        <path d="M5.5 7.2h13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                    </g>
+                    <!-- Ön Video Kartı -->
+                    <g class="subs-card-body">
+                        <rect class="icon-fill-layer" x="3.5" y="10" width="17" height="10.5" rx="2.8" fill="url(#subs-grad)"/>
+                        <rect x="3.5" y="10" width="17" height="10.5" rx="2.8" stroke="currentColor" stroke-width="1.75"/>
+                        <path d="M10.6 13v4.5l3.9-2.25-3.9-2.25z" fill="currentColor"/>
+                    </g>
+                    <!-- Bildirim Noktası -->
+                    <circle class="subs-dot" cx="19" cy="6" r="2.3" fill="#ff0033" stroke="#121218" stroke-width="1"/>
+                </svg>
+                <span class="nav-label">Abonelikler</span>
+            </button>
+
+            <!-- Sütun 4: Siz -->
+            <button type="button" class="nav-tab" data-index="4" aria-label="Siz">
+                <svg class="nav-icon icon-you" viewBox="0 0 24 24" fill="none">
+                    <!-- Pasif Dış Çerçeve -->
+                    <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.75"/>
+                    <!-- Aktif Gradyan Halka -->
+                    <circle class="you-grad-ring" cx="12" cy="12" r="9.2" stroke="url(#you-ring-grad)" stroke-width="2.2"/>
+                    <!-- Kullanıcı Silüeti -->
+                    <circle cx="12" cy="9.4" r="2.8" stroke="currentColor" stroke-width="1.75"/>
+                    <path d="M7.2 17.6c.8-2.2 2.7-3.4 4.8-3.4s4 1.2 4.8 3.4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                </svg>
+                <span class="nav-label">Siz</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        (function () {
+            const navbar = document.getElementById('glass-navbar');
+            const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+            const createTrigger = document.getElementById('create-trigger');
+            const quickCreateMenu = document.getElementById('quick-create-menu');
+            const createOptions = Array.from(document.querySelectorAll('.create-option'));
+
+            let isMenuOpen = false;
+
+            // Basit ve akıcı su dalgası (ripple) efekti
+            function spawnRipple(event, target) {
+                const rect = target.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = (event.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+                const y = (event.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+
+                const ripple = document.createElement('span');
+                ripple.className = 'tap-ripple';
+                ripple.style.width = `${size}px`;
+                ripple.style.height = `${size}px`;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+
+                target.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 580);
+            }
+
+            // İmleç ve dokunma takipli cam parıltısı
+            navbar.addEventListener('pointermove', (e) => {
+                const rect = navbar.getBoundingClientRect();
+                navbar.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+                navbar.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+            });
+
+            navbar.addEventListener('pointerdown', (e) => {
+                navbar.classList.add('is-active-touch');
+                const rect = navbar.getBoundingClientRect();
+                navbar.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+                navbar.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+            });
+
+            navbar.addEventListener('pointerup', () => {
+                navbar.classList.remove('is-active-touch');
+            });
+
+            navbar.addEventListener('pointercancel', () => {
+                navbar.classList.remove('is-active-touch');
+            });
+
+            // Hızlı Oluştur (+) Menüsü Aç/Kapat
+            function toggleCreateMenu(forceState) {
+                isMenuOpen = typeof forceState === 'boolean' ? forceState : !isMenuOpen;
+                createTrigger.classList.toggle('is-open', isMenuOpen);
+                createTrigger.setAttribute('aria-expanded', String(isMenuOpen));
+                quickCreateMenu.classList.toggle('is-open', isMenuOpen);
+            }
+
+            createTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleCreateMenu();
+            });
+
+            createOptions.forEach((option) => {
+                option.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleCreateMenu(false);
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (isMenuOpen && !quickCreateMenu.contains(e.target) && !createTrigger.contains(e.target)) {
+                    toggleCreateMenu(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isMenuOpen) {
+                    toggleCreateMenu(false);
+                }
+            });
+
+            // Sekme Geçişleri (0, 1, 3, 4)
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', (e) => {
+                    if (isMenuOpen) toggleCreateMenu(false);
+
+                    const index = tab.getAttribute('data-index');
+                    document.documentElement.style.setProperty('--active-index', index);
+
+                    tabs.forEach((t) => t.classList.remove('is-active'));
+                    tab.classList.add('is-active');
+
+                    spawnRipple(e, tab);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

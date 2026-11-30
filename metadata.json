@@ -1,0 +1,6 @@
+{
+  "name": "DalgaTüp",
+  "description": "Koyu turkuaz dünyada yumuşak canvas kontrolleriyle açık kaynak tarzı video ve medya oynatıcısı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
