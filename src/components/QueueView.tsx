@@ -77,16 +77,16 @@ export const QueueView: React.FC<QueueViewProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+            className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Geri</span>
           </button>
           <div>
-            <h1 className="font-display font-semibold text-[1.35rem] text-[#e6f2f2]">
+            <h1 className="font-display font-semibold text-[1.35rem] text-[#f4eeee]">
               Oynatma Kuyruğu
             </h1>
-            <span className="text-[0.8rem] text-[#84a0a0] tabular-nums">
+            <span className="text-[0.8rem] text-[#aa999e] tabular-nums">
               {queueVideos.length} öğe
             </span>
           </div>
@@ -110,7 +110,7 @@ export const QueueView: React.FC<QueueViewProps> = ({
               onClick={onClearQueue}
               aria-label="Kuyruğu temizle"
               title="Kuyruğu temizle"
-              className="w-10 h-10 rounded-full border border-[#1b2c2e] bg-[rgb(20,34,37)] text-[#84a0a0] hover:text-[#ff9db8] flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 rounded-full border border-[#382126] bg-[rgb(37,20,24)] text-[#aa999e] hover:text-[#ff727b] flex items-center justify-center cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -118,8 +118,8 @@ export const QueueView: React.FC<QueueViewProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-between px-4 py-2.5 rounded-[14px] bg-[rgb(20,34,37)] border border-[#1b2c2e]">
-        <span id="queue-auto-label" className="text-[0.9rem] font-medium text-[#e6f2f2]">
+      <div className="flex items-center justify-between px-4 py-2.5 rounded-[14px] bg-[rgb(37,20,24)] border border-[#382126]">
+        <span id="queue-auto-label" className="text-[0.9rem] font-medium text-[#f4eeee]">
           Otomatik Sıraya Ekle
         </span>
         <SoftSwitchCanvas
@@ -131,8 +131,8 @@ export const QueueView: React.FC<QueueViewProps> = ({
       </div>
 
       {queueVideos.length === 0 ? (
-        <div className="p-8 rounded-[18px] bg-[rgb(20,34,37)] border border-[#1b2c2e] text-center">
-          <p className="text-[0.95rem] text-[#84a0a0]">
+        <div className="p-8 rounded-[18px] bg-[rgb(37,20,24)] border border-[#382126] text-center">
+          <p className="text-[0.95rem] text-[#aa999e]">
             Oynatma kuyruğu şu an boş. Herhangi bir videodaki ekle simgesiyle kuyruğa video ekleyebilirsin.
           </p>
         </div>
@@ -161,18 +161,18 @@ export const QueueView: React.FC<QueueViewProps> = ({
       {currentVideo && (
         <section
           aria-label="Oynatma kontrolleri"
-          className="p-4 rounded-[18px] bg-[rgb(20,34,37)] border border-[#1b2c2e] flex flex-col gap-3"
+          className="p-4 rounded-[18px] bg-[rgb(37,20,24)] border border-[#382126] flex flex-col gap-3"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="font-display font-semibold text-[1rem] text-[#e6f2f2] truncate">
+              <p className="font-display font-semibold text-[1rem] text-[#f4eeee] truncate">
                 {currentVideo.title}
               </p>
-              <p className="text-[0.82rem] text-[#84a0a0] truncate">
+              <p className="text-[0.82rem] text-[#aa999e] truncate">
                 {currentVideo.channelName}
               </p>
             </div>
-            <span className="text-[0.82rem] text-[#84a0a0] tabular-nums shrink-0">
+            <span className="text-[0.82rem] text-[#aa999e] tabular-nums shrink-0">
               {formatDuration(positionSec)} / {formatDuration(duration)}
             </span>
           </div>
@@ -194,7 +194,7 @@ export const QueueView: React.FC<QueueViewProps> = ({
               className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer ${
                 repeatMode !== 0
                   ? 'text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.14)]'
-                  : 'text-[#84a0a0] hover:text-[#e6f2f2]'
+                  : 'text-[#aa999e] hover:text-[#f4eeee]'
               }`}
             >
               {repeatMode === 2 ? (
@@ -208,7 +208,7 @@ export const QueueView: React.FC<QueueViewProps> = ({
               type="button"
               onClick={onPrev}
               aria-label="Önceki video"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
             >
               <SkipBack className="w-5 h-5" />
             </button>
@@ -217,7 +217,7 @@ export const QueueView: React.FC<QueueViewProps> = ({
               type="button"
               onClick={() => onSkipDelta(-10)}
               aria-label="10 saniye geri sar"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
             >
               <Rewind className="w-5 h-5" />
             </button>
@@ -233,7 +233,7 @@ export const QueueView: React.FC<QueueViewProps> = ({
               type="button"
               onClick={() => onSkipDelta(10)}
               aria-label="10 saniye ileri sar"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
             >
               <FastForward className="w-5 h-5" />
             </button>
@@ -242,7 +242,7 @@ export const QueueView: React.FC<QueueViewProps> = ({
               type="button"
               onClick={onNext}
               aria-label="Sonraki video"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
             >
               <SkipForward className="w-5 h-5" />
             </button>
@@ -255,7 +255,7 @@ export const QueueView: React.FC<QueueViewProps> = ({
               className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer ${
                 shuffle
                   ? 'text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.14)]'
-                  : 'text-[#84a0a0] hover:text-[#e6f2f2]'
+                  : 'text-[#aa999e] hover:text-[#f4eeee]'
               }`}
             >
               <Shuffle className="w-5 h-5" />
