@@ -74,9 +74,9 @@ export const PopupPlayer: React.FC<PopupPlayerProps> = ({
         onPointerUp={() => {
           dragRef.current.active = false;
         }}
-        className="flex items-center justify-between px-3 py-2 bg-[rgb(20,34,37)] border-b border-[#1b2c2e] cursor-grab active:cursor-grabbing select-none"
+        className="flex items-center justify-between px-3 py-2 bg-[rgb(37,20,24)] border-b border-[#382126] cursor-grab active:cursor-grabbing select-none"
       >
-        <div className="flex items-center gap-2 text-[0.78rem] text-[#e6f2f2] font-medium tabular-nums">
+        <div className="flex items-center gap-2 text-[0.78rem] text-[#f4eeee] font-medium tabular-nums">
           <span>{quality}</span>
           <span aria-hidden="true">·</span>
           <span>{speed.toFixed(2).replace('.', ',')}x</span>
@@ -86,7 +86,7 @@ export const PopupPlayer: React.FC<PopupPlayerProps> = ({
             type="button"
             onClick={onExpand}
             aria-label="Tam izleme ekranına dön"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] cursor-pointer"
           >
             <Maximize2 className="w-4 h-4" />
           </button>
@@ -94,14 +94,14 @@ export const PopupPlayer: React.FC<PopupPlayerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Açılır pencereyi kapat"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      <div className="relative aspect-video bg-[#0b1214]">
+      <div className="relative aspect-video bg-[#100b0d]">
         <MediaArtwork
           hue={video.hue}
           motif={video.motif}
@@ -122,10 +122,10 @@ export const PopupPlayer: React.FC<PopupPlayerProps> = ({
 
       <div className="p-3 flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[0.86rem] font-display font-semibold text-[#e6f2f2] truncate">
+          <span className="text-[0.86rem] font-display font-semibold text-[#f4eeee] truncate">
             {video.title}
           </span>
-          <span className="text-[0.75rem] text-[#84a0a0] tabular-nums shrink-0">
+          <span className="text-[0.75rem] text-[#aa999e] tabular-nums shrink-0">
             {formatDuration(positionSec)} / {formatDuration(video.durationSec)}
           </span>
         </div>
