@@ -59,7 +59,7 @@ const MAIN_TABS = [
   { id: 'library', label: 'Kitaplık' },
 ];
 
-function DalgaTupApp() {
+function ZunoTubeApp() {
   const [screen, setScreen] = useState<ScreenState>({
     type: 'feed',
     dest: 'whats-new',
@@ -385,20 +385,20 @@ function DalgaTupApp() {
           <div className="flex items-center justify-between gap-2">
             <div>
               <span className="micro-label">Arama sonuçları</span>
-              <h1 className="font-display font-semibold text-[1.25rem] text-[#e6f2f2]">
+              <h1 className="font-display font-semibold text-[1.25rem] text-[#f4eeee]">
                 “{searchQuery.trim()}” ({searchFilteredVideos.length})
               </h1>
             </div>
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="h-[34px] px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#84a0a0] hover:text-[#e6f2f2] text-[0.82rem] cursor-pointer"
+              className="h-[34px] px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#aa999e] hover:text-[#f4eeee] text-[0.82rem] cursor-pointer"
             >
               Temizle
             </button>
           </div>
           {searchFilteredVideos.length === 0 ? (
-            <p className="py-8 text-center text-[#84a0a0] border-t border-[#1b2c2e]">
+            <p className="py-8 text-center text-[#aa999e] border-t border-[#382126]">
               Eşleşen video bulunamadı.
             </p>
           ) : (
@@ -446,7 +446,7 @@ function DalgaTupApp() {
         <div className="flex flex-col gap-5">
           <div className="flex items-center justify-between">
             <span className="micro-label">Oynatma listeleri</span>
-            <span className="text-[0.8rem] text-[#84a0a0] tabular-nums">
+            <span className="text-[0.8rem] text-[#aa999e] tabular-nums">
               {playlists.length} liste
             </span>
           </div>
@@ -459,9 +459,9 @@ function DalgaTupApp() {
                 onClick={() =>
                   pushScreen({ type: 'playlist', playlistId: pl.id })
                 }
-                className="flex items-center gap-3.5 p-3 rounded-[16px] bg-[rgb(20,34,37)] border border-[#1b2c2e] hover:border-[var(--accent)] text-left cursor-pointer group"
+                className="flex items-center gap-3.5 p-3 rounded-[16px] bg-[rgb(37,20,24)] border border-[#382126] hover:border-[var(--accent)] text-left cursor-pointer group"
               >
-                <div className="w-[104px] aspect-video rounded-[10px] overflow-hidden border border-[#1b2c2e] shrink-0">
+                <div className="w-[104px] aspect-video rounded-[10px] overflow-hidden border border-[#382126] shrink-0">
                   <MediaArtwork
                     hue={pl.hue}
                     motif={2}
@@ -469,10 +469,10 @@ function DalgaTupApp() {
                   />
                 </div>
                 <div className="min-w-0 flex flex-col gap-0.5">
-                  <span className="font-display font-semibold text-[0.98rem] text-[#e6f2f2] group-hover:text-[var(--accent)] truncate">
+                  <span className="font-display font-semibold text-[0.98rem] text-[#f4eeee] group-hover:text-[var(--accent)] truncate">
                     {pl.title}
                   </span>
-                  <span className="text-[0.82rem] text-[#84a0a0] truncate">
+                  <span className="text-[0.82rem] text-[#aa999e] truncate">
                     {pl.author} · {pl.videoIds.length} video
                   </span>
                 </div>
@@ -522,13 +522,13 @@ function DalgaTupApp() {
           <div className="flex items-center justify-between">
             <div>
               <span className="micro-label">Çevrimdışı</span>
-              <h1 className="font-display font-semibold text-[1.25rem] text-[#e6f2f2]">
+              <h1 className="font-display font-semibold text-[1.25rem] text-[#f4eeee]">
                 İndirilenler ({items.length})
               </h1>
             </div>
           </div>
           {items.length === 0 ? (
-            <p className="py-8 text-[#84a0a0] border-t border-[#1b2c2e]">
+            <p className="py-8 text-[#aa999e] border-t border-[#382126]">
               Henüz indirilmiş video yok. İzleme ekranındaki İndir düğmesini kullanabilirsin.
             </p>
           ) : (
@@ -561,7 +561,7 @@ function DalgaTupApp() {
           <div className="flex items-center justify-between">
             <div>
               <span className="micro-label">Kayıtlar</span>
-              <h1 className="font-display font-semibold text-[1.25rem] text-[#e6f2f2]">
+              <h1 className="font-display font-semibold text-[1.25rem] text-[#f4eeee]">
                 İzleme Geçmişi ({items.length})
               </h1>
             </div>
@@ -569,14 +569,14 @@ function DalgaTupApp() {
               <button
                 type="button"
                 onClick={() => setWatchedHistoryIds([])}
-                className="h-[34px] px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#84a0a0] hover:text-[#ff9db8] text-[0.82rem] cursor-pointer"
+                className="h-[34px] px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#aa999e] hover:text-[#ff727b] text-[0.82rem] cursor-pointer"
               >
                 Geçmişi Temizle
               </button>
             )}
           </div>
           {items.length === 0 ? (
-            <p className="py-8 text-[#84a0a0] border-t border-[#1b2c2e]">
+            <p className="py-8 text-[#aa999e] border-t border-[#382126]">
               İzleme geçmişin temiz.
             </p>
           ) : (
@@ -624,7 +624,7 @@ function DalgaTupApp() {
             ) : null}
             <div>
               <span className="micro-label">{serviceName}</span>
-              <h1 className="font-display font-semibold text-[1.25rem] text-[#e6f2f2]">
+              <h1 className="font-display font-semibold text-[1.25rem] text-[#f4eeee]">
                 {dest === 'trending' ? 'Trendler' : 'Yenilikler'}
               </h1>
             </div>
@@ -636,7 +636,7 @@ function DalgaTupApp() {
                 type="button"
                 onClick={triggerRefresh}
                 aria-label="Akışı yenile"
-                className="h-[36px] px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] hover:border-[var(--accent)] inline-flex items-center gap-1.5 text-[0.82rem] whitespace-nowrap cursor-pointer"
+                className="h-[36px] px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] hover:border-[var(--accent)] inline-flex items-center gap-1.5 text-[0.82rem] whitespace-nowrap cursor-pointer"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 text-[var(--accent)] ${
@@ -651,7 +651,7 @@ function DalgaTupApp() {
               type="button"
               onClick={() => setFeedLayout(isGrid ? 'row' : 'grid')}
               aria-label={isGrid ? 'Liste görünümüne geç' : 'Izgara görünümüne geç'}
-              className="w-9 h-9 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#84a0a0] hover:text-[#e6f2f2] flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#aa999e] hover:text-[#f4eeee] flex items-center justify-center cursor-pointer"
             >
               {isGrid ? (
                 <List className="w-4 h-4" />
@@ -863,16 +863,16 @@ function DalgaTupApp() {
     screen.type !== 'queue';
 
   return (
-    <div className="min-h-screen bg-[#0b1214] text-[#e6f2f2]">
+    <div className="min-h-screen bg-[#100b0d] text-[#f4eeee]">
       {/* Sticky Compact Header */}
-      <header className="sticky top-0 z-30 bg-[#0b1214] border-b border-[#1b2c2e]">
+      <header className="sticky top-0 z-30 bg-[#100b0d] border-b border-[#382126]">
         <div className="max-w-6xl mx-auto px-3 sm:px-5 h-[52px] flex items-center justify-between gap-2 relative">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Menüyü aç"
-              className="w-10 h-10 rounded-full flex items-center justify-center text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -886,17 +886,17 @@ function DalgaTupApp() {
                 searchOpen ? 'hidden sm:flex' : 'flex'
               } items-center gap-2 bg-transparent border-0 p-0 cursor-pointer min-w-0`}
             >
-              <SoftLoaderCanvas size={28} withContainer />
-              <span className="font-display font-semibold text-[1.08rem] tracking-tight text-[#e6f2f2] truncate">
-                DalgaTüp
+              <img src="/zunotube-logo.svg" alt="" aria-hidden="true" className="w-7 h-7 object-contain" />
+              <span className="font-display font-semibold text-[1.08rem] tracking-tight text-[#f4eeee] truncate">
+                ZunoTube
               </span>
             </button>
           </div>
 
           <div className={`flex items-center gap-1.5 ${searchOpen ? 'flex-1 sm:flex-none justify-end' : 'shrink-0'}`}>
             {searchOpen ? (
-              <div className="flex items-center gap-1.5 bg-[rgb(20,34,37)] border border-[#1b2c2e] rounded-full px-3 h-[36px] flex-1 max-w-[230px] sm:flex-none sm:w-[240px]">
-                <Search className="w-3.5 h-3.5 text-[#84a0a0] shrink-0" />
+              <div className="flex items-center gap-1.5 bg-[rgb(37,20,24)] border border-[#382126] rounded-full px-3 h-[36px] flex-1 max-w-[230px] sm:flex-none sm:w-[240px]">
+                <Search className="w-3.5 h-3.5 text-[#aa999e] shrink-0" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -911,7 +911,7 @@ function DalgaTupApp() {
                   placeholder="Ara..."
                   aria-label="Video ara"
                   autoFocus
-                  className="bg-transparent border-0 text-[#e6f2f2] placeholder-[#84a0a0] text-[0.84rem] w-full focus:outline-none"
+                  className="bg-transparent border-0 text-[#f4eeee] placeholder-[#aa999e] text-[0.84rem] w-full focus:outline-none"
                 />
                 <button
                   type="button"
@@ -920,7 +920,7 @@ function DalgaTupApp() {
                     setSearchOpen(false);
                   }}
                   aria-label="Aramayı kapat"
-                  className="text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer"
+                  className="text-[#aa999e] hover:text-[#f4eeee] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -933,7 +933,7 @@ function DalgaTupApp() {
                   window.setTimeout(() => searchInputRef.current?.focus(), 20);
                 }}
                 aria-label="Ara"
-                className="w-9 h-9 rounded-full flex items-center justify-center text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -944,7 +944,7 @@ function DalgaTupApp() {
               onClick={() => pushScreen({ type: 'queue' })}
               aria-label={`Oynatma kuyruğu (${queueVideos.length})`}
               title="Oynatma Kuyruğu"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer relative"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer relative"
             >
               <ListVideo className="w-4 h-4" />
               {queueVideos.length > 0 && (
@@ -960,7 +960,7 @@ function DalgaTupApp() {
               onClick={() => setSettingsOpen((o) => !o)}
               aria-expanded={settingsOpen}
               aria-controls="settings-panel"
-              className="h-[36px] px-3 rounded-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.12)] text-[#e6f2f2] hover:border-[var(--accent)] inline-flex items-center gap-1.5 text-[0.83rem] font-medium whitespace-nowrap cursor-pointer"
+              className="h-[36px] px-3 rounded-full bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.12)] text-[#f4eeee] hover:border-[var(--accent)] inline-flex items-center gap-1.5 text-[0.83rem] font-medium whitespace-nowrap cursor-pointer"
             >
               <Settings className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>Ayarlar</span>
@@ -1070,7 +1070,7 @@ function DalgaTupApp() {
 export default function App() {
   return (
     <ThemeSettingsProvider>
-      <DalgaTupApp />
+      <ZunoTubeApp />
     </ThemeSettingsProvider>
   );
 }
