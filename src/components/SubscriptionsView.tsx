@@ -42,7 +42,7 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
       <section aria-label="Kanal grupları" className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between">
           <span className="micro-label">Kanal Grupları</span>
-          <span className="text-[0.78rem] text-[#84a0a0] tabular-nums">
+          <span className="text-[0.78rem] text-[#aa999e] tabular-nums">
             {groups.length + 1} grup
           </span>
         </div>
@@ -51,7 +51,7 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
           <button
             type="button"
             onClick={onOpenCreateGroup}
-            className="flex items-center gap-3 h-[54px] px-4 rounded-[14px] border border-dashed border-[#84a0a0]/50 bg-transparent text-[#e6f2f2] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer text-left"
+            className="flex items-center gap-3 h-[54px] px-4 rounded-[14px] border border-dashed border-[#aa999e]/50 bg-transparent text-[#f4eeee] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer text-left"
           >
             <Plus className="w-5 h-5 shrink-0" />
             <span className="font-display font-semibold text-[0.9rem] tracking-wide uppercase">
@@ -66,7 +66,7 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
             className={`flex items-center gap-3 h-[54px] px-4 rounded-[14px] border text-left cursor-pointer ${
               selectedGroupId === 'all'
                 ? 'bg-[rgba(var(--accent-rgb),0.14)] border-[var(--accent)] text-[var(--accent)]'
-                : 'bg-[rgb(20,34,37)] border-[#1b2c2e] text-[#e6f2f2]'
+                : 'bg-[rgb(37,20,24)] border-[#382126] text-[#f4eeee]'
             }`}
           >
             <Layers className="w-5 h-5 shrink-0" />
@@ -86,7 +86,7 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
                 className={`flex items-center gap-3 h-[54px] px-4 rounded-[14px] border text-left cursor-pointer ${
                   active
                     ? 'bg-[rgba(var(--accent-rgb),0.14)] border-[var(--accent)] text-[var(--accent)]'
-                    : 'bg-[rgb(20,34,37)] border-[#1b2c2e] text-[#e6f2f2]'
+                    : 'bg-[rgb(37,20,24)] border-[#382126] text-[#f4eeee]'
                 }`}
               >
                 {i % 2 === 0 ? (
@@ -109,13 +109,13 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
           <span className="micro-label">
             {activeGroup ? `${activeGroup.name} Kanalları` : 'Abonelikler'}
           </span>
-          <span className="text-[0.78rem] text-[#84a0a0] tabular-nums">
+          <span className="text-[0.78rem] text-[#aa999e] tabular-nums">
             {visibleChannels.length} kanal
           </span>
         </div>
 
         {visibleChannels.length === 0 ? (
-          <p className="text-[0.9rem] text-[#84a0a0] py-6 border-t border-[#1b2c2e]">
+          <p className="text-[0.9rem] text-[#aa999e] py-6 border-t border-[#382126]">
             Bu grupta henüz abone olunan kanal yok.
           </p>
         ) : (
@@ -123,7 +123,7 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
             {visibleChannels.map((ch) => (
               <div
                 key={ch.id}
-                className="flex items-center justify-between gap-3 py-3 border-t border-[#1b2c2e] last:border-b"
+                className="flex items-center justify-between gap-3 py-3 border-t border-[#382126] last:border-b"
               >
                 <button
                   type="button"
@@ -131,16 +131,16 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
                   className="flex items-center gap-3.5 min-w-0 flex-1 bg-transparent border-0 p-0 text-left cursor-pointer group"
                 >
                   <div
-                    className="w-12 h-12 shrink-0 overflow-hidden bg-[rgb(20,34,37)]"
+                    className="w-12 h-12 shrink-0 overflow-hidden bg-[rgb(37,20,24)]"
                     style={{ clipPath: avatarClip }}
                   >
                     <MediaArtwork hue={ch.hue} motif={ch.motif} seed={41} />
                   </div>
                   <div className="min-w-0 flex flex-col">
-                    <span className="font-display font-semibold text-[0.98rem] text-[#e6f2f2] group-hover:text-[var(--accent)] truncate">
+                    <span className="font-display font-semibold text-[0.98rem] text-[#f4eeee] group-hover:text-[var(--accent)] truncate">
                       {ch.name}
                     </span>
-                    <span className="text-[0.82rem] text-[#84a0a0] tabular-nums">
+                    <span className="text-[0.82rem] text-[#aa999e] tabular-nums">
                       {formatCountTr(ch.subscribers)} abone
                     </span>
                   </div>
@@ -149,7 +149,7 @@ export const SubscriptionsView: React.FC<SubscriptionsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onToggleSubscribe(ch.id)}
-                  className="h-[36px] px-3.5 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#84a0a0] hover:text-[#e6f2f2] hover:border-[var(--accent)] text-[0.8rem] whitespace-nowrap cursor-pointer"
+                  className="h-[36px] px-3.5 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#aa999e] hover:text-[#f4eeee] hover:border-[var(--accent)] text-[0.8rem] whitespace-nowrap cursor-pointer"
                 >
                   Abonelikten Çık
                 </button>
