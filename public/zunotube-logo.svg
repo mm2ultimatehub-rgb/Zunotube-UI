@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="bg" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#292126"/><stop offset=".62" stop-color="#100b0d"/><stop offset="1" stop-color="#050405"/></radialGradient>
+  <linearGradient id="red" x1="12%" y1="8%" x2="88%" y2="92%"><stop stop-color="#ff777d"/><stop offset=".28" stop-color="#ed1724"/><stop offset=".7" stop-color="#a00610"/><stop offset="1" stop-color="#4b0005"/></linearGradient>
+  <linearGradient id="silver" x1="5%" y1="0%" x2="88%" y2="100%"><stop stop-color="#fff"/><stop offset=".34" stop-color="#dfe2e6"/><stop offset=".68" stop-color="#8b9098"/><stop offset="1" stop-color="#262a30"/></linearGradient>
+  <linearGradient id="play" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d6d9df"/><stop offset="1" stop-color="#8e949d"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="12" stdDeviation="9" flood-color="#000" flood-opacity=".72"/></filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="174" fill="#e50914" opacity=".10" filter="url(#glow)"/>
+<g transform="rotate(-8 256 256)" filter="url(#shadow)">
+  <path fill="url(#red)" fill-rule="evenodd" d="M256 72a184 184 0 1 0 0 368 184 184 0 1 0 0-368zm0 38a146 146 0 1 1 0 292 146 146 0 1 1 0-292z"/>
+  <path d="M220 170 356 256 220 342Z" fill="url(#play)" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+  <path d="M79 264c38 0 50 45 75 45s33-90 58-90 29 94 55 94 31-137 57-137 31 111 57 111 38-43 57-43" fill="none" stroke="#111216" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 8)"/>
+  <path d="M79 256c38 0 50 45 75 45s33-90 58-90 29 94 55 94 31-137 57-137 31 111 57 111 38-43 57-43" fill="none" stroke="url(#silver)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 250c36 0 49 43 72 43s34-88 58-88 30 91 55 91 32-133 57-133 31 108 57 108 36-40 52-40" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>
