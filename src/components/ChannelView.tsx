@@ -52,7 +52,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+          className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Geri</span>
@@ -60,7 +60,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
       </div>
 
       {/* Banner */}
-      <div className="relative h-[130px] sm:h-[175px] rounded-[18px] overflow-hidden bg-[rgb(20,34,37)] border border-[#1b2c2e]">
+      <div className="relative h-[130px] sm:h-[175px] rounded-[18px] overflow-hidden bg-[rgb(37,20,24)] border border-[#382126]">
         <MediaArtwork hue={channel.hue} motif={channel.motif} seed={52} />
       </div>
 
@@ -68,16 +68,16 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-4 -mt-8 px-3 mb-4 relative z-[1]">
         <div className="flex items-end gap-3.5 min-w-0">
           <div
-            className="w-[76px] h-[76px] shrink-0 overflow-hidden bg-[rgb(20,34,37)] border-2 border-[#0b1214]"
+            className="w-[76px] h-[76px] shrink-0 overflow-hidden bg-[rgb(37,20,24)] border-2 border-[#100b0d]"
             style={{ clipPath: avatarClip }}
           >
             <MediaArtwork hue={channel.hue} motif={channel.motif} seed={99} />
           </div>
           <div className="pt-8 min-w-0">
-            <h1 className="font-display font-semibold text-[1.45rem] text-[#e6f2f2] leading-tight truncate">
+            <h1 className="font-display font-semibold text-[1.45rem] text-[#f4eeee] leading-tight truncate">
               {channel.name}
             </h1>
-            <p className="text-[0.84rem] text-[#84a0a0] tabular-nums">
+            <p className="text-[0.84rem] text-[#aa999e] tabular-nums">
               {channel.handle} · {formatCountTr(channel.subscribers)} abone
             </p>
           </div>
@@ -89,7 +89,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
           aria-pressed={isSubscribed}
           className={`h-[42px] px-5 rounded-full font-display font-semibold text-[0.88rem] whitespace-nowrap cursor-pointer ${
             isSubscribed
-              ? 'bg-[rgb(20,34,37)] border border-[var(--accent)] text-[var(--accent)]'
+              ? 'bg-[rgb(37,20,24)] border border-[var(--accent)] text-[var(--accent)]'
               : 'bg-[var(--accent)] text-[var(--accent-dark)] border border-transparent'
           }`}
         >
@@ -97,7 +97,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
         </button>
       </div>
 
-      <p className="text-[0.9rem] text-[#84a0a0] mb-4 px-1">
+      <p className="text-[0.9rem] text-[#aa999e] mb-4 px-1">
         {channel.description}
       </p>
 
@@ -124,7 +124,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
           <button
             type="button"
             onClick={() => onPlayAll(videos, 'background')}
-            className="inline-flex items-center gap-2 h-[40px] px-3.5 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.84rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+            className="inline-flex items-center gap-2 h-[40px] px-3.5 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.84rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
           >
             <Headphones className="w-4 h-4 text-[var(--accent)]" />
             <span>Arka Plan</span>
@@ -140,7 +140,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
           <button
             type="button"
             onClick={() => onPlayAll(videos, 'popup')}
-            className="inline-flex items-center gap-2 h-[40px] px-3.5 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.84rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+            className="inline-flex items-center gap-2 h-[40px] px-3.5 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.84rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
           >
             <PictureInPicture2 className="w-4 h-4 text-[var(--accent)]" />
             <span>Açılır Pencere</span>
@@ -151,7 +151,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
       {tab === 'playlists' ? (
         <div className="flex flex-col">
           {playlists.length === 0 ? (
-            <p className="text-[0.9rem] text-[#84a0a0] py-6 border-t border-[#1b2c2e]">
+            <p className="text-[0.9rem] text-[#aa999e] py-6 border-t border-[#382126]">
               Bu kanal için kayıtlı oynatma listesi bulunmuyor.
             </p>
           ) : (
@@ -160,17 +160,17 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
                 key={pl.id}
                 type="button"
                 onClick={() => onSelectPlaylist(pl)}
-                className="flex items-center justify-between gap-3 py-3.5 border-t border-[#1b2c2e] last:border-b bg-transparent text-left cursor-pointer hover:text-[var(--accent)]"
+                className="flex items-center justify-between gap-3 py-3.5 border-t border-[#382126] last:border-b bg-transparent text-left cursor-pointer hover:text-[var(--accent)]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-[104px] aspect-video rounded-[10px] overflow-hidden bg-[rgb(20,34,37)] border border-[#1b2c2e] shrink-0">
+                  <div className="w-[104px] aspect-video rounded-[10px] overflow-hidden bg-[rgb(37,20,24)] border border-[#382126] shrink-0">
                     <MediaArtwork hue={pl.hue} motif={2} seed={pl.videoIds.length * 13} />
                   </div>
                   <div className="min-w-0 flex flex-col">
-                    <span className="font-display font-semibold text-[0.96rem] text-[#e6f2f2] truncate">
+                    <span className="font-display font-semibold text-[0.96rem] text-[#f4eeee] truncate">
                       {pl.title}
                     </span>
-                    <span className="text-[0.82rem] text-[#84a0a0] tabular-nums">
+                    <span className="text-[0.82rem] text-[#aa999e] tabular-nums">
                       {pl.videoIds.length} video
                     </span>
                   </div>
@@ -180,7 +180,7 @@ export const ChannelView: React.FC<ChannelViewProps> = ({
           )}
         </div>
       ) : displayVideos.length === 0 ? (
-        <p className="text-[0.9rem] text-[#84a0a0] py-6 border-t border-[#1b2c2e]">
+        <p className="text-[0.9rem] text-[#aa999e] py-6 border-t border-[#382126]">
           Bu sekmede henüz içerik yok.
         </p>
       ) : (

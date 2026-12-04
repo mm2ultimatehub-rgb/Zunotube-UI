@@ -29,23 +29,23 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+          className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Geri</span>
         </button>
       </div>
 
-      <div className="p-4 rounded-[18px] bg-[rgb(20,34,37)] border border-[#1b2c2e] flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-5">
-        <div className="w-full sm:w-[190px] aspect-video rounded-[12px] overflow-hidden border border-[#1b2c2e] shrink-0">
+      <div className="p-4 rounded-[18px] bg-[rgb(37,20,24)] border border-[#382126] flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-5">
+        <div className="w-full sm:w-[190px] aspect-video rounded-[12px] overflow-hidden border border-[#382126] shrink-0">
           <MediaArtwork hue={playlist.hue} motif={1} seed={playlist.videoIds.length * 9} />
         </div>
         <div className="flex-1 min-w-0 flex flex-col gap-1.5">
           <span className="micro-label">Oynatma listesi</span>
-          <h1 className="font-display font-semibold text-[1.4rem] text-[#e6f2f2] leading-tight">
+          <h1 className="font-display font-semibold text-[1.4rem] text-[#f4eeee] leading-tight">
             {playlist.title}
           </h1>
-          <span className="text-[0.85rem] text-[#84a0a0] tabular-nums">
+          <span className="text-[0.85rem] text-[#aa999e] tabular-nums">
             {playlist.author} · {videos.length} video
           </span>
 
@@ -54,7 +54,7 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
               <button
                 type="button"
                 onClick={() => onPlayAll(videos, 'background')}
-                className="inline-flex items-center gap-2 h-[38px] px-3.5 rounded-full bg-[#0b1214] border border-[#1b2c2e] text-[#e6f2f2] text-[0.83rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+                className="inline-flex items-center gap-2 h-[38px] px-3.5 rounded-full bg-[#100b0d] border border-[#382126] text-[#f4eeee] text-[0.83rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
               >
                 <Headphones className="w-4 h-4 text-[var(--accent)]" />
                 <span>Arka Plan</span>
@@ -70,7 +70,7 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
               <button
                 type="button"
                 onClick={() => onPlayAll(videos, 'popup')}
-                className="inline-flex items-center gap-2 h-[38px] px-3.5 rounded-full bg-[#0b1214] border border-[#1b2c2e] text-[#e6f2f2] text-[0.83rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+                className="inline-flex items-center gap-2 h-[38px] px-3.5 rounded-full bg-[#100b0d] border border-[#382126] text-[#f4eeee] text-[0.83rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
               >
                 <PictureInPicture2 className="w-4 h-4 text-[var(--accent)]" />
                 <span>Açılır Pencere</span>
@@ -81,7 +81,7 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
       </div>
 
       {videos.length === 0 ? (
-        <p className="text-[0.9rem] text-[#84a0a0] py-6 border-t border-[#1b2c2e]">
+        <p className="text-[0.9rem] text-[#aa999e] py-6 border-t border-[#382126]">
           Bu oynatma listesinde henüz video yok.
         </p>
       ) : (

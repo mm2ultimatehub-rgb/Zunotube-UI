@@ -18,13 +18,13 @@ export interface YumusakSettings {
   amp: number;
 }
 
-const STORAGE_KEY = 'dalgatup-yumusak-ayar';
+const STORAGE_KEY = 'zunotube-motion-settings';
 
 const DEFAULT_SETTINGS: YumusakSettings = {
   style: 'shape',
   tabStyle: 'pill',
   shape: 'burst',
-  color: '#a3f0f0',
+  color: '#ff4b55',
   speed: 1,
   amp: 1,
 };

@@ -79,17 +79,17 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
       <aside
         role="dialog"
         aria-label="Gezinme menüsü"
-        className="relative z-10 w-[min(84vw,320px)] h-full bg-[#0b1214] border-r border-[#1b2c2e] flex flex-col overflow-y-auto animate-soft-in"
+        className="relative z-10 w-[min(84vw,320px)] h-full bg-[#100b0d] border-r border-[#382126] flex flex-col overflow-y-auto animate-soft-in"
       >
-        <div className="p-5 bg-[rgb(20,34,37)] border-b border-[#1b2c2e]">
+        <div className="p-5 bg-[rgb(37,20,24)] border-b border-[#382126]">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-3">
               <SoftLoaderCanvas size={42} withContainer />
               <div className="flex flex-col">
-                <span className="font-display font-semibold text-[1.2rem] text-[#e6f2f2]">
-                  DalgaTüp
+                <span className="font-display font-semibold text-[1.2rem] text-[#f4eeee]">
+                  ZunoTube
                 </span>
-                <span className="text-[0.78rem] text-[#84a0a0]">
+                <span className="text-[0.78rem] text-[#aa999e]">
                   Özgür medya akışı
                 </span>
               </div>
@@ -98,7 +98,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Menüyü kapat"
-              className="w-11 h-11 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
+              className="w-11 h-11 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -110,20 +110,20 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
             aria-expanded={servicesExpanded}
             className="w-full flex items-center justify-between py-2.5 px-3 rounded-[12px] bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.08)] text-left cursor-pointer"
           >
-            <span className="flex items-center gap-2.5 text-[0.9rem] font-medium text-[#e6f2f2]">
+            <span className="flex items-center gap-2.5 text-[0.9rem] font-medium text-[#f4eeee]">
               <Tv className="w-4 h-4 text-[var(--accent)]" />
               <span>{currentServiceName}</span>
             </span>
             {servicesExpanded ? (
-              <ChevronUp className="w-4 h-4 text-[#84a0a0]" />
+              <ChevronUp className="w-4 h-4 text-[#aa999e]" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-[#84a0a0]" />
+              <ChevronDown className="w-4 h-4 text-[#aa999e]" />
             )}
           </button>
         </div>
 
         {servicesExpanded && (
-          <div className="py-2 px-3 border-b border-[#1b2c2e] bg-[rgba(20,34,37,0.45)]">
+          <div className="py-2 px-3 border-b border-[#382126] bg-[rgba(20,34,37,0.45)]">
             <span className="block px-2 py-1.5 micro-label">Servisler</span>
             <div className="flex flex-col gap-0.5">
               <button
@@ -135,11 +135,11 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-[10px] text-[0.9rem] text-left cursor-pointer ${
                   activeService === 'all'
                     ? 'text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.12)] font-semibold'
-                    : 'text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.05)]'
+                    : 'text-[#f4eeee] hover:bg-[rgba(255,255,255,0.05)]'
                 }`}
               >
                 <span>Tüm Servisler</span>
-                <span className="text-[0.76rem] text-[#84a0a0]">Birleşik</span>
+                <span className="text-[0.76rem] text-[#aa999e]">Birleşik</span>
               </button>
               {SERVICES.map((svc) => {
                 const active = activeService === svc.id;
@@ -154,7 +154,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-[10px] text-[0.9rem] text-left cursor-pointer ${
                       active
                         ? 'text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.12)] font-semibold'
-                        : 'text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.05)]'
+                        : 'text-[#f4eeee] hover:bg-[rgba(255,255,255,0.05)]'
                     }`}
                   >
                     <span>{svc.name}</span>
@@ -179,7 +179,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-3 rounded-[12px] text-[0.94rem] text-left cursor-pointer ${
                   active
                     ? 'bg-[rgba(var(--accent-rgb),0.14)] text-[var(--accent)] font-semibold'
-                    : 'text-[#e6f2f2] hover:bg-[rgba(255,255,255,0.05)]'
+                    : 'text-[#f4eeee] hover:bg-[rgba(255,255,255,0.05)]'
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -187,7 +187,7 @@ export const NavigationDrawer: React.FC<NavigationDrawerProps> = ({
                   <span>{item.label}</span>
                 </span>
                 {typeof item.count === 'number' && item.count > 0 && (
-                  <span className="text-[0.8rem] text-[#84a0a0] tabular-nums">
+                  <span className="text-[0.8rem] text-[#aa999e] tabular-nums">
                     {item.count}
                   </span>
                 )}

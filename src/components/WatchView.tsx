@@ -114,12 +114,12 @@ export const WatchView: React.FC<WatchViewProps> = ({
             >
               {match[1]}
             </button>
-            <span className="text-[0.9rem] text-[#e6f2f2]">{match[2]}</span>
+            <span className="text-[0.9rem] text-[#f4eeee]">{match[2]}</span>
           </div>
         );
       }
       return (
-        <p key={i} className="text-[0.9rem] text-[#e6f2f2]/90 leading-relaxed min-h-[1rem]">
+        <p key={i} className="text-[0.9rem] text-[#f4eeee]/90 leading-relaxed min-h-[1rem]">
           {line}
         </p>
       );
@@ -152,13 +152,13 @@ export const WatchView: React.FC<WatchViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+          className="inline-flex items-center gap-2 py-1.5 px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.86rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Geri</span>
         </button>
 
-        <div className="flex items-center gap-2 text-[0.8rem] text-[#84a0a0] tabular-nums">
+        <div className="flex items-center gap-2 text-[0.8rem] text-[#aa999e] tabular-nums">
           <span>{quality}</span>
           <span aria-hidden="true">·</span>
           <span>{speed.toFixed(2).replace('.', ',')}x</span>
@@ -168,8 +168,8 @@ export const WatchView: React.FC<WatchViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_350px] gap-6 items-start">
         <div className="flex flex-col gap-4 min-w-0">
           {/* Player Stage */}
-          <div className="rounded-[18px] overflow-hidden bg-[rgb(20,34,37)] border border-[#1b2c2e]">
-            <div className="relative aspect-video bg-[#0b1214]">
+          <div className="rounded-[18px] overflow-hidden bg-[rgb(37,20,24)] border border-[#382126]">
+            <div className="relative aspect-video bg-[#100b0d]">
               <MediaArtwork
                 hue={video.hue}
                 motif={video.motif}
@@ -180,14 +180,14 @@ export const WatchView: React.FC<WatchViewProps> = ({
               />
 
               <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                <span className="px-2.5 py-1 rounded-full bg-[rgba(11,18,20,0.82)] border border-[rgba(255,255,255,0.12)] text-[0.76rem] text-[#e6f2f2] tabular-nums">
+                <span className="px-2.5 py-1 rounded-full bg-[rgba(11,18,20,0.82)] border border-[rgba(255,255,255,0.12)] text-[0.76rem] text-[#f4eeee] tabular-nums">
                   {quality} · {speed.toFixed(2).replace('.', ',')}x · Altyazı yok
                 </span>
                 <button
                   type="button"
                   onClick={onOpenQuality}
                   aria-label="Kalite ve hız ayarları"
-                  className="pointer-events-auto w-9 h-9 rounded-full bg-[rgba(11,18,20,0.82)] border border-[rgba(255,255,255,0.14)] text-[#e6f2f2] flex items-center justify-center cursor-pointer hover:border-[var(--accent)]"
+                  className="pointer-events-auto w-9 h-9 rounded-full bg-[rgba(11,18,20,0.82)] border border-[rgba(255,255,255,0.14)] text-[#f4eeee] flex items-center justify-center cursor-pointer hover:border-[var(--accent)]"
                 >
                   <SlidersHorizontal className="w-4 h-4" />
                 </button>
@@ -203,8 +203,8 @@ export const WatchView: React.FC<WatchViewProps> = ({
               </div>
             </div>
 
-            <div className="px-4 py-3 flex items-center gap-3 bg-[rgb(20,34,37)] border-t border-[#1b2c2e]">
-              <span className="text-[0.8rem] font-display font-medium text-[#e6f2f2] tabular-nums shrink-0">
+            <div className="px-4 py-3 flex items-center gap-3 bg-[rgb(37,20,24)] border-t border-[#382126]">
+              <span className="text-[0.8rem] font-display font-medium text-[#f4eeee] tabular-nums shrink-0">
                 {formatDuration(positionSec)}
               </span>
               <div className="flex-1 min-w-0">
@@ -216,7 +216,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
                   onChange={(v) => onSeek(v * video.durationSec)}
                 />
               </div>
-              <span className="text-[0.8rem] font-display font-medium text-[#84a0a0] tabular-nums shrink-0">
+              <span className="text-[0.8rem] font-display font-medium text-[#aa999e] tabular-nums shrink-0">
                 {formatDuration(video.durationSec)}
               </span>
             </div>
@@ -224,10 +224,10 @@ export const WatchView: React.FC<WatchViewProps> = ({
 
           {/* Title & Metadata */}
           <div className="flex flex-col gap-2">
-            <h1 className="font-display font-semibold text-[1.35rem] sm:text-[1.55rem] leading-tight text-[#e6f2f2]">
+            <h1 className="font-display font-semibold text-[1.35rem] sm:text-[1.55rem] leading-tight text-[#f4eeee]">
               {video.title}
             </h1>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.86rem] text-[#84a0a0]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.86rem] text-[#aa999e]">
               <span className="tabular-nums">
                 {formatCountTr(video.views)} görüntüleme · {video.publishedAgo}
               </span>
@@ -239,7 +239,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
                   className={`inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full border text-[0.84rem] whitespace-nowrap cursor-pointer ${
                     isLiked
                       ? 'bg-[rgba(var(--accent-rgb),0.16)] border-[var(--accent)] text-[var(--accent)]'
-                      : 'bg-[rgb(20,34,37)] border-[#1b2c2e] text-[#e6f2f2]'
+                      : 'bg-[rgb(37,20,24)] border-[#382126] text-[#f4eeee]'
                   }`}
                 >
                   <ThumbsUp className="w-4 h-4" />
@@ -250,7 +250,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.84rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+                  className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.84rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
                 >
                   <Share2 className="w-4 h-4" />
                   <span>{copiedNotice ? 'Kopyalandı' : 'Paylaş'}</span>
@@ -260,11 +260,11 @@ export const WatchView: React.FC<WatchViewProps> = ({
           </div>
 
           {/* Action Strip (matches NewPipe 05/09) */}
-          <div className="flex flex-wrap items-center gap-2.5 py-3 border-y border-[#1b2c2e]">
+          <div className="flex flex-wrap items-center gap-2.5 py-3 border-y border-[#382126]">
             <button
               type="button"
               onClick={() => onAddToPlaylist(video)}
-              className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.85rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+              className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.85rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
             >
               <ListPlus className="w-4 h-4 text-[var(--accent)]" />
               <span>Listeye Ekle</span>
@@ -272,7 +272,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
             <button
               type="button"
               onClick={onBackgroundPlay}
-              className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.85rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+              className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.85rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
             >
               <Headphones className="w-4 h-4 text-[var(--accent)]" />
               <span>Arka Plan</span>
@@ -280,7 +280,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
             <button
               type="button"
               onClick={onPopupPlay}
-              className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-full bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] text-[0.85rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
+              className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-full bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] text-[0.85rem] whitespace-nowrap cursor-pointer hover:border-[var(--accent)]"
             >
               <PictureInPicture2 className="w-4 h-4 text-[var(--accent)]" />
               <span>Açılır Pencere</span>
@@ -305,7 +305,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
               className="flex items-center gap-3 min-w-0 bg-transparent border-0 p-0 text-left cursor-pointer group"
             >
               <div
-                className="w-12 h-12 shrink-0 overflow-hidden bg-[rgb(20,34,37)]"
+                className="w-12 h-12 shrink-0 overflow-hidden bg-[rgb(37,20,24)]"
                 style={{ clipPath: avatarClip }}
               >
                 <MediaArtwork
@@ -315,10 +315,10 @@ export const WatchView: React.FC<WatchViewProps> = ({
                 />
               </div>
               <div className="min-w-0 flex flex-col">
-                <span className="font-display font-semibold text-[1rem] text-[#e6f2f2] group-hover:text-[var(--accent)] truncate">
+                <span className="font-display font-semibold text-[1rem] text-[#f4eeee] group-hover:text-[var(--accent)] truncate">
                   {video.channelName}
                 </span>
-                <span className="text-[0.82rem] text-[#84a0a0] tabular-nums">
+                <span className="text-[0.82rem] text-[#aa999e] tabular-nums">
                   {formatCountTr(channel?.subscribers ?? 120000)} abone
                 </span>
               </div>
@@ -330,7 +330,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
               aria-pressed={isSubscribed}
               className={`h-[40px] px-4 rounded-full font-display font-semibold text-[0.85rem] whitespace-nowrap cursor-pointer transition-colors ${
                 isSubscribed
-                  ? 'bg-[rgb(20,34,37)] border border-[var(--accent)] text-[var(--accent)]'
+                  ? 'bg-[rgb(37,20,24)] border border-[var(--accent)] text-[var(--accent)]'
                   : 'bg-[var(--accent)] text-[var(--accent-dark)] border border-transparent'
               }`}
             >
@@ -362,7 +362,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
                   onChange={(e) => setCommentDraft(e.target.value)}
                   placeholder="Yorum yaz..."
                   aria-label="Yorum yaz"
-                  className="flex-1 h-[44px] px-3.5 rounded-[12px] bg-[rgb(20,34,37)] border border-[#1b2c2e] text-[#e6f2f2] placeholder-[#84a0a0] text-[0.9rem]"
+                  className="flex-1 h-[44px] px-3.5 rounded-[12px] bg-[rgb(37,20,24)] border border-[#382126] text-[#f4eeee] placeholder-[#aa999e] text-[0.9rem]"
                 />
                 <button
                   type="submit"
@@ -375,7 +375,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
               </form>
 
               {comments.length === 0 ? (
-                <p className="text-[0.9rem] text-[#84a0a0] py-4 border-t border-[#1b2c2e]">
+                <p className="text-[0.9rem] text-[#aa999e] py-4 border-t border-[#382126]">
                   Henüz yorum yok. İlk yorumu sen yaz.
                 </p>
               ) : (
@@ -383,19 +383,19 @@ export const WatchView: React.FC<WatchViewProps> = ({
                   {comments.map((c) => (
                     <div
                       key={c.id}
-                      className="py-3 border-t border-[#1b2c2e] flex flex-col gap-1"
+                      className="py-3 border-t border-[#382126] flex flex-col gap-1"
                     >
-                      <div className="flex items-center justify-between gap-2 text-[0.8rem] text-[#84a0a0]">
-                        <span className="font-medium text-[#e6f2f2]">
+                      <div className="flex items-center justify-between gap-2 text-[0.8rem] text-[#aa999e]">
+                        <span className="font-medium text-[#f4eeee]">
                           {c.author}
                           {c.pinned ? ' · Sabitlenmiş' : ''}
                         </span>
                         <span>{c.timeAgo}</span>
                       </div>
-                      <p className="text-[0.9rem] text-[#e6f2f2]/95 leading-relaxed">
+                      <p className="text-[0.9rem] text-[#f4eeee]/95 leading-relaxed">
                         {c.text}
                       </p>
-                      <span className="text-[0.78rem] text-[#84a0a0] tabular-nums">
+                      <span className="text-[0.78rem] text-[#aa999e] tabular-nums">
                         {formatCountTr(c.likes)} beğeni
                       </span>
                     </div>
@@ -421,7 +421,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
           )}
 
           {activeTab === 'description' && (
-            <div className="p-4 rounded-[16px] bg-[rgb(20,34,37)] border border-[#1b2c2e] flex flex-col gap-2">
+            <div className="p-4 rounded-[16px] bg-[rgb(37,20,24)] border border-[#382126] flex flex-col gap-2">
               <span className="micro-label">
                 Yayın tarihi · {video.publishedDate}
               </span>
@@ -431,13 +431,13 @@ export const WatchView: React.FC<WatchViewProps> = ({
         </div>
 
         {/* Right Column on Desktop (or below on mobile): Sıradaki + Otomatik Sıraya Ekle */}
-        <aside className="flex flex-col gap-3 rounded-[18px] p-4 bg-[rgb(20,34,37)] border border-[#1b2c2e]">
-          <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#1b2c2e]">
+        <aside className="flex flex-col gap-3 rounded-[18px] p-4 bg-[rgb(37,20,24)] border border-[#382126]">
+          <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#382126]">
             <div className="flex flex-col">
-              <span className="font-display font-semibold text-[1.05rem] text-[#e6f2f2]">
+              <span className="font-display font-semibold text-[1.05rem] text-[#f4eeee]">
                 Sıradaki
               </span>
-              <span className="text-[0.78rem] text-[#84a0a0]" id="auto-queue-label">
+              <span className="text-[0.78rem] text-[#aa999e]" id="auto-queue-label">
                 Otomatik Sıraya Ekle
               </span>
             </div>
@@ -465,7 +465,7 @@ export const WatchView: React.FC<WatchViewProps> = ({
           <button
             type="button"
             onClick={onOpenQueue}
-            className="w-full h-[42px] rounded-full border border-[#1b2c2e] bg-[#0b1214] text-[#e6f2f2] hover:border-[var(--accent)] hover:text-[var(--accent)] font-display font-medium text-[0.86rem] whitespace-nowrap cursor-pointer"
+            className="w-full h-[42px] rounded-full border border-[#382126] bg-[#100b0d] text-[#f4eeee] hover:border-[var(--accent)] hover:text-[var(--accent)] font-display font-medium text-[0.86rem] whitespace-nowrap cursor-pointer"
           >
             Tüm Kuyruğu Aç ({queueVideos.length})
           </button>

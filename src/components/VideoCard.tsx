@@ -38,14 +38,14 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           type="button"
           onClick={() => onSelect(video)}
           aria-label={`${video.title} oynat`}
-          className="relative w-full aspect-video rounded-[14px] overflow-hidden bg-[rgb(20,34,37)] border border-[#1b2c2e] cursor-pointer text-left p-0"
+          className="relative w-full aspect-video rounded-[14px] overflow-hidden bg-[rgb(37,20,24)] border border-[#382126] cursor-pointer text-left p-0"
         >
           <MediaArtwork
             hue={video.hue}
             motif={video.motif}
             seed={video.durationSec}
           />
-          <span className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-[6px] bg-[rgba(11,18,20,0.88)] text-[#e6f2f2] text-[0.75rem] font-medium tabular-nums">
+          <span className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-[6px] bg-[rgba(11,18,20,0.88)] text-[#f4eeee] text-[0.75rem] font-medium tabular-nums">
             {formatDuration(video.durationSec)}
           </span>
           {watched > 0 && (
@@ -65,17 +65,17 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             className={`text-left bg-transparent border-0 p-0 cursor-pointer font-display font-semibold text-[0.95rem] leading-snug line-clamp-2 ${
               isCurrent
                 ? 'text-[var(--accent)]'
-                : 'text-[#e6f2f2] group-hover:text-[var(--accent)]'
+                : 'text-[#f4eeee] group-hover:text-[var(--accent)]'
             }`}
           >
             {video.title}
           </button>
-          <div className="flex flex-wrap items-center gap-x-1.5 text-[0.82rem] text-[#84a0a0]">
+          <div className="flex flex-wrap items-center gap-x-1.5 text-[0.82rem] text-[#aa999e]">
             {onChannelClick ? (
               <button
                 type="button"
                 onClick={() => onChannelClick(video.channelId)}
-                className="bg-transparent border-0 p-0 text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer text-left"
+                className="bg-transparent border-0 p-0 text-[#aa999e] hover:text-[#f4eeee] cursor-pointer text-left"
               >
                 {video.channelName}
               </button>
@@ -96,7 +96,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
 
   return (
     <div
-      className={`flex items-start gap-3 py-3 border-t border-[#1b2c2e] last:border-b ${
+      className={`flex items-start gap-3 py-3 border-t border-[#382126] last:border-b ${
         isCurrent ? 'bg-[rgba(var(--accent-rgb),0.06)] -mx-2 px-2 rounded-[12px]' : ''
       }`}
     >
@@ -104,14 +104,14 @@ export const VideoCard: React.FC<VideoCardProps> = ({
         type="button"
         onClick={() => onSelect(video)}
         aria-label={`${video.title} oynat`}
-        className="relative w-[136px] sm:w-[152px] shrink-0 aspect-video rounded-[12px] overflow-hidden bg-[rgb(20,34,37)] border border-[#1b2c2e] p-0 cursor-pointer"
+        className="relative w-[136px] sm:w-[152px] shrink-0 aspect-video rounded-[12px] overflow-hidden bg-[rgb(37,20,24)] border border-[#382126] p-0 cursor-pointer"
       >
         <MediaArtwork
           hue={video.hue}
           motif={video.motif}
           seed={video.durationSec}
         />
-        <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-[5px] bg-[rgba(11,18,20,0.88)] text-[#e6f2f2] text-[0.72rem] font-medium tabular-nums">
+        <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-[5px] bg-[rgba(11,18,20,0.88)] text-[#f4eeee] text-[0.72rem] font-medium tabular-nums">
           {formatDuration(video.durationSec)}
         </span>
         {watched > 0 && (
@@ -129,18 +129,18 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           type="button"
           onClick={() => onSelect(video)}
           className={`text-left bg-transparent border-0 p-0 cursor-pointer font-display font-medium text-[0.96rem] leading-snug line-clamp-2 ${
-            isCurrent ? 'text-[var(--accent)]' : 'text-[#e6f2f2]'
+            isCurrent ? 'text-[var(--accent)]' : 'text-[#f4eeee]'
           }`}
         >
           {video.title}
         </button>
 
-        <div className="flex flex-wrap items-center gap-x-1.5 text-[0.82rem] text-[#84a0a0]">
+        <div className="flex flex-wrap items-center gap-x-1.5 text-[0.82rem] text-[#aa999e]">
           {onChannelClick ? (
             <button
               type="button"
               onClick={() => onChannelClick(video.channelId)}
-              className="bg-transparent border-0 p-0 text-[#84a0a0] hover:text-[#e6f2f2] cursor-pointer"
+              className="bg-transparent border-0 p-0 text-[#aa999e] hover:text-[#f4eeee] cursor-pointer"
             >
               {video.channelName}
             </button>
@@ -162,7 +162,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           onClick={() => onAddToQueue(video)}
           aria-label={`${video.title} sıraya ekle`}
           title="Sıraya ekle"
-          className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[var(--accent)] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
+          className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[var(--accent)] hover:bg-[rgba(255,255,255,0.06)] cursor-pointer"
         >
           <ListPlus className="w-4 h-4" />
         </button>
@@ -175,7 +175,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             disabled={!queueControls.canMoveUp}
             onClick={queueControls.onMoveUp}
             aria-label={`${video.title} yukarı taşı`}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] disabled:opacity-25 cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] disabled:opacity-25 cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
           </button>
@@ -184,7 +184,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             disabled={!queueControls.canMoveDown}
             onClick={queueControls.onMoveDown}
             aria-label={`${video.title} aşağı taşı`}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#e6f2f2] disabled:opacity-25 cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#f4eeee] disabled:opacity-25 cursor-pointer"
           >
             <ArrowDown className="w-4 h-4" />
           </button>
@@ -192,7 +192,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             type="button"
             onClick={queueControls.onRemove}
             aria-label={`${video.title} sıradan çıkar`}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#84a0a0] hover:text-[#ff9db8] cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#aa999e] hover:text-[#ff727b] cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
           </button>

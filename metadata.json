@@ -1,6 +1,6 @@
 {
-  "name": "DalgaTüp",
-  "description": "Koyu turkuaz dünyada yumuşak canvas kontrolleriyle açık kaynak tarzı video ve medya oynatıcısı.",
+  "name": "ZunoTube",
+  "description": "ZunoTube için kırmızı-gümüş kimlikli, akıcı ve modern video arayüzü.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

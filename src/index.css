@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b1214;
-  --fg: #e6f2f2;
-  --muted: #84a0a0;
-  --line: #1b2c2e;
-  --surface: rgb(20, 34, 37);
-  --panel: rgba(14, 24, 26, 0.94);
+  --bg: #100b0d;
+  --fg: #f4eeee;
+  --muted: #a99a9d;
+  --line: #382126;
+  --surface: rgb(35, 18, 22);
+  --panel: rgba(23, 13, 16, 0.94);
   --panel-line: rgba(255, 255, 255, 0.14);
-  --accent: #a3f0f0;
-  --accent-rgb: 163, 240, 240;
-  --accent-dark: rgb(11, 42, 42);
+  --accent: #ff4b55;
+  --accent-rgb: 255, 75, 85;
+  --accent-dark: rgb(75, 8, 16);
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   color-scheme: dark;
